@@ -1,0 +1,28 @@
+import webbrowser
+import time
+import os
+import signal
+import subprocess
+
+def close_browsers():
+    # Try closing common browsers
+    browsers = ["chrome", "firefox", "brave", "chromium"]
+    for browser in browsers:
+        subprocess.call(["pkill", "-f", browser])
+
+print("Press Ctrl+C to stop the loop...")
+
+try:
+    while True:
+        print("Opening browser...")
+        webbrowser.open("https://www.google.com")
+
+        time.sleep(10)
+
+        print("Closing browser...")
+        close_browsers()
+
+        time.sleep(2)
+
+except KeyboardInterrupt:
+    print("\nLoop stopped by user.")
